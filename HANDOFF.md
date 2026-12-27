@@ -60,3 +60,7 @@ Próximo passo exato após este commit: confirmar publicação da árvore de `di
 - QA público passou em Chromium desktop, Chromium com Pixel 7 emulado e WebKit com iPhone 13 emulado. Confirmados arraste, navegação e limites, pigmentação, acabamento e decoração, variantes fotográficas de cabelo/pestanas/sobrancelhas, persistência, remoção, total, duração e confirmação local. Os testes de configuração Nail-only e isolamento de máscaras também passaram.
 - A ativação de SoundMotion e do som do talão foi verificada no navegador depois do gesto. Falta validação auditiva e tátil num dispositivo físico. A vibração depende do suporte do navegador e do dispositivo.
 - Para retomar, começa pela configuração `dist/config.js`; as extensões vivem em `dist/studios/`. Originais e exportações estão mapeados em `ASSETS.md`. A integração com uma agenda futura pode consumir o resumo que entra no Receipt, mediante decisão comercial separada.
+
+## REV02 — checkpoint de entrada
+
+Base pública preservada no mesmo projeto e endereço. Escopo: eliminar fotografias duplicadas, tornar a fotografia principal o builder móvel, substituir o perfil visual e sonoro pesado com extensões Feather e validar cada controlo e o percurso de compra. A gravação é uma referência privada e fica fora do repositório. Próximo passo: integrar Feather, corrigir os controlos e associar o acervo ImageGen novo apenas aos serviços repetidos.
