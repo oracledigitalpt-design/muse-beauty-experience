@@ -1,6 +1,7 @@
+import { featherToBag, featherEase } from './liveon/feather-motion.js?v=1';
 import { venue, studios, money, photoPath } from './config.js?v=2';
 import { mountRack } from './liveon/rack.js?v=2';
-import { transitionSound, sound, unlockSound } from './liveon/soundmotion.js?v=1';
+import { transitionSound, sound, unlockSound } from './liveon/soundmotion.js?v=2';
 import { createBeautyBag } from './studios/bag.js?v=2';
 import { paintLook } from './studios/photo.js?v=1';
 
@@ -45,8 +46,8 @@ function button(label, listener, ariaLabel) {
 
 function announce(value) { byId('announce').textContent = value; }
 function pulse(element) {
-  if (!reduced.matches && element?.animate) element.animate([{ scale: '.95' }, { scale: '1' }], 210);
-  try { navigator.vibrate?.(9); } catch {}
+  if (!reduced.matches && element?.animate) element.animate([{ opacity: .72 }, { opacity: 1 }], {duration:260,easing:featherEase});
+  
 }
 function service() { return definition.services[index]; }
 function photoName() { return adapter.photo?.(state, service()) || service().photo; }
@@ -170,7 +171,7 @@ function photographTransition() {
   if (reduced.matches) return;
   photoAnimation?.cancel();
   photoAnimation = byId('visual').animate([{ opacity: .48, transform: 'scale(1.025)' }, { opacity: 1, transform: 'none' }], {
-    duration: 480, easing: 'cubic-bezier(.15,.7,.25,1)'
+    duration: 560, easing: featherEase
   });
 }
 
@@ -204,7 +205,7 @@ function showService() {
 function renderControls() {
   controls.replaceChildren();
   const list = adapter.controls?.(state, service()) || [];
-  byId('preview').hidden = !list.length;
+  byId('preview').hidden = true;
   list.forEach((field) => {
     const area = document.createElement('div');
     area.className = 'control';
@@ -283,6 +284,7 @@ byId('add').addEventListener('click', () => {
   const item = service();
   bag.add({ studioId, serviceId: item.id, label: item.name, variants: variantLabel(), photo: photoName(), cents: item.cents, minutes: item.minutes });
   renderBag();
+  featherToBag(look.hidden ? hero : look, byId('bag-button'), reduced.matches);
   byId('add').textContent = 'Adicionado';
   sound('add');
   pulse(byId('bag-button'));
@@ -358,6 +360,8 @@ byId('bag-button').addEventListener('click', () => {
 });
 byId('close').addEventListener('click', () => bagDialog.close());
 byId('checkout').addEventListener('click', () => {
+  if (!bag.items().length) return;
+  if (!bag.items().length) return;
   const items = bag.items().map((item) => ({
     quantity: 1, unitCents: item.cents,
     name: [item.label, item.minutes + ' min', item.variants].filter(Boolean).join(' · ')
@@ -367,3 +371,6 @@ byId('checkout').addEventListener('click', () => {
   receipt.open({ items, minutes: bag.totals().minutes });
 });
 switchStudio(studioId);
+
+// Feather Motion — independent of commercial state.
+function featherToBag(source,target){if(reduced.matches||!source.animate)return;const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(!a.width||!b.width)return;const n=source.cloneNode(true);n.removeAttribute('id');n.setAttribute('aria-hidden','true');if(source.tagName==='CANVAS')n.getContext('2d').drawImage(source,0,0);Object.assign(n.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'cover',pointerEvents:'none',zIndex:'100',margin:'0'});document.body.append(n);const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;const anim=n.animate([{transform:'translate(0,0) scale(1)',opacity:.65},{transform:'translate('+x*.42+'px,'+(y*.42-35)+'px) scale(.43)',opacity:.4,offset:.55},{transform:'translate('+x+'px,'+y+'px) scale(.025)',opacity:0}],{duration:760,easing:'cubic-bezier(.16,1,.3,1)'});anim.finished.then(()=>n.remove(),()=>n.remove());}
