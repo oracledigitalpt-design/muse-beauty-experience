@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151210">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="MUSE. Sete estúdios de beleza numa experiência LIVEON. Descobre, personaliza e combina os teus serviços.">
+  <link rel="icon" href="assets/muse.svg">
+  <link rel="preload" as="font" href="fonts/bodoni-moda-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="liveon/liveon-receipt.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="liveon/liveon-receipt.js?v=1"></script>
+  <script type="module" src="app.js?v=3"></script>
+  <title>MUSE. — The Art of Becoming</title>
+</head>
+<body>
+  <header class="masthead">
+    <a id="brand" class="brand" href="#inicio">MUSE.</a>
+    <nav id="categories" aria-label="Estúdios de beleza"></nav>
+    <button id="bag-button" type="button" aria-label="Beauty Bag, 0 serviços">Beauty Bag <span id="bag-count">0</span></button>
+  </header>
+  <main id="inicio">
+    <section class="scene" id="scene" aria-labelledby="headline">
+      <div class="visual" id="visual">
+        <img id="hero" width="1536" height="1024" fetchpriority="high" alt="">
+        <canvas id="look" aria-hidden="true" hidden></canvas>
+      </div>
+      <div class="scene-shade" aria-hidden="true"></div>
+      <div class="narrative">
+        <p id="kicker" class="eyebrow">The Art of Becoming</p>
+        <h1 id="headline">A tua beleza,<br><em>à tua medida.</em></h1>
+        <p id="description">Descobre. Personaliza. Transforma.</p>
+        <a id="discover" href="#montra">Descobre a experiência</a>
+      </div>
+      <p class="living-label"><span id="scene-index">01</span> <span id="studio-name">Makeup Studio</span></p>
+    </section>
+    <section class="showroom" id="montra" aria-label="Montra de serviços">
+      <div class="rack" id="rack" role="group" aria-label="Montra horizontal. Arrasta ou utiliza as setas." tabindex="0">
+        <div id="pieces"></div>
+      </div>
+      <button id="prev" type="button" class="rail-control" aria-label="Serviço anterior">‹</button>
+      <button id="next" type="button" class="rail-control" aria-label="Serviço seguinte">›</button>
+    </section>
+    <section class="studio-panel" id="studio" aria-labelledby="service-name">
+      <div class="study-heading">
+        <p class="eyebrow" id="study-category">Makeup Studio</p>
+        <h2 id="service-name">Soft Glam</h2>
+        <p id="service-meta">28,00 € · 25 min</p>
+      </div>
+      <div id="preview" class="preview" hidden>
+        <p class="eyebrow">Pré-visualização</p>
+        <canvas id="preview-photo" role="img" aria-label="Pré-visualização do look personalizado"></canvas>
+      </div>
+      <div id="controls" class="controls"></div>
+      <div class="study-actions">
+        <button type="button" id="detail" class="text-action" aria-pressed="false">Ver em detalhe</button>
+        <button type="button" id="add" class="primary">Adicionar ao Beauty Bag</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>Preços e durações demonstrativos</span>
+    <span id="signature">Original by PLUGUZ.</span>
+  </footer>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <header class="bag-head"><div><p class="eyebrow">MUSE.</p><h2 id="bag-title">Beauty Bag</h2></div><button id="close" type="button" aria-label="Fechar Beauty Bag" autofocus>×</button></header>
+    <div id="bag-items"></div>
+    <div id="bag-summary" hidden>
+      <p><span>Duração estimada</span><strong id="minutes"></strong></p>
+      <p><span>Total</span><strong id="total"></strong></p>
+      <button type="button" class="primary" id="checkout">Marcar a minha experiência</button>
+    </div>
+    <button type="button" id="complement" class="text-action"></button>
+  </dialog>
+  <p id="announce" class="sr" role="status"></p>
+</body>
+</html>
