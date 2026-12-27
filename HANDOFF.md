@@ -27,3 +27,7 @@ Publicado: pendente.
 ## Checkpoint 2 — base modular
 
 Configuração, interface responsiva, módulos Makeup/Nail/editoriais, Beauty Bag e cópias isoladas de rack, SoundMotion e Receipt guardados. A base ainda não é navegável como aplicação. O próximo passo exato é ligar `dist/app.js` à configuração e integrar os WebP e máscaras. Em seguida validar e publicar.
+
+## Checkpoint 3 — experiência e acervo
+
+A interface unificada, os sete estúdios, a lógica do Beauty Bag e o talão estão integrados. Os originais, exportações, máscara e técnica de composição estão em `originals/`, `dist/assets/`, `dist/studios/masks.js` e `ASSETS.md`. Próxima tarefa: abrir site em navegador, verificar a precisão visual das alterações, afinar a composição e publicar após os testes.
