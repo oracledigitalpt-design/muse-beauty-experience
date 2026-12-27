@@ -1,4 +1,4 @@
-import { studios, venue } from '../config.js?v=1';
+import { studios, venue } from '../config.js?v=2';
 
 export function createBeautyBag() {
   const key = 'muse-beauty-bag-v1';

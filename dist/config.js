@@ -54,8 +54,8 @@ export const studios = {
     label: 'Sobrancelhas', studio: 'Brow Studio', number: '05',
     title: ['O desenho', 'do teu olhar.'], description: 'Encontra a definição que procuras.',
     services: [
-      service('design', 'Design de sobrancelhas', 1600, 25, 'brow'), service('lamination', 'Brow lamination', 3300, 45, 'brow'),
-      service('brow-colour', 'Coloração', 2000, 30, 'brow'), service('henna', 'Henna', 2500, 35, 'brow')
+      service('design', 'Design de sobrancelhas', 1600, 25, 'brow'), service('lamination', 'Brow lamination', 3300, 45, 'brow-lamination'),
+      service('brow-colour', 'Coloração', 2000, 30, 'brow-tint'), service('henna', 'Henna', 2500, 35, 'brow-henna')
     ]
   },
   face: {

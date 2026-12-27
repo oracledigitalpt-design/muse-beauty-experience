@@ -45,3 +45,9 @@ Limitações conhecidas: sem pagamentos, disponibilidade, marcações ou mensage
 A revisão final é a árvore `main:dist`. O carregamento usa o primeiro estúdio ativo e só procura fotografias e extensões de categorias abertas. A configuração requer pelo menos um módulo ativo. Para retomar, consulta `git log -1 main`, confirma que o commit de publicação em `gh-pages` tem a mesma árvore de `main:dist` e verifica o GitHub Pages.
 
 Publicação prevista neste checkpoint: https://oracledigitalpt-design.github.io/muse-beauty-experience/. Confirmar estado do GitHub Pages e aplicação no browser público antes de anunciar como disponível. As capturas e validação pública são externas ao build.
+
+## Checkpoint 6 — comparação de sobrancelhas e isolamento
+
+Brow tem quatro fotografias macro com enquadramento constante, recurso preservado em `originals/brows.png`. A configuração Nail-only foi testada e não solicitou fotografia de abertura ou código dos módulos desativados. A análise de píxeis confirmou mudanças localizadas na composição de batom e verniz. Repetir `node qa/config-and-masks.cjs` para validar estes limites.
+
+Próximo passo exato após este commit: confirmar publicação da árvore de `dist/`, repetir `qa/verify.cjs` no endereço público, guardar capturas e validar a SHA. A versão da fonte neste checkpoint é recuperável no histórico de `main`.

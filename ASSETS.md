@@ -10,7 +10,8 @@ Todas as fotografias são composições editoriais originais do OpenAI ImageGen.
 | pedicure.png | pedicure | Referência fotográfica da pedicure |
 | hair.png | hair-waves, hair-balayage, hair-curls, hair-bob | Referências de textura e penteado |
 | lash.png | lash-natural, lash-cat, lash-volume, lash-lift | Comparação macro com enquadramento fixo |
-| ritual.png | brow, face, body, ritual | Montras editoriais de sobrancelhas, rosto e corpo |
+| brows.png | brow, brow-lamination, brow-tint, brow-henna | Macro de sobrancelhas com geometria constante em quatro acabamentos |
+| ritual.png | face, body, ritual | Montras editoriais de rosto e corpo |
 
 `originals/` guarda as matrizes. `./optimize.sh` gera os ficheiros web. `dist/studios/masks.js` contém caminhos Bézier em referenciais de inspeção 384×256, 362×362 e 256×512. As máscaras são geradas em runtime com alpha, com feather próprio para lábios, pálpebras, blush e unhas. O recorte visual da página não afeta a posição dos caminhos.
 

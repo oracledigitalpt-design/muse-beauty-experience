@@ -5,8 +5,10 @@ const lash = {
   'Natural': 'lash-natural', 'Cat Eye': 'lash-cat', 'Volume': 'lash-volume', 'Lift': 'lash-lift'
 };
 
+const brow = { Natural: 'brow', Laminado: 'brow-lamination', Colorido: 'brow-tint', Henna: 'brow-henna' };
+
 export default function editorial(id) {
-  const variants = { hair, lash }[id];
+  const variants = { hair, lash, brow }[id];
   return {
     setup(service) {
       if (!variants) return {};

@@ -114,6 +114,8 @@ async function verify(browser, options, name) {
   await waitImage('lash-cat');
   await category('Sobrancelhas').click();
   await waitImage('brow');
+  await button('Laminado').click();
+  await waitImage('brow-lamination');
   await category('Rosto').click();
   await waitImage('face');
   await category('Corpo').click();

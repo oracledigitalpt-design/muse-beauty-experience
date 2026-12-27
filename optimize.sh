@@ -23,7 +23,10 @@ tile lash-natural lash 768x512+0+0
 tile lash-cat lash 768x512+768+0
 tile lash-volume lash 768x512+0+512
 tile lash-lift lash 768x512+768+512
-tile brow ritual 630x623+0+0
+tile brow brows 656x599+0+0
+tile brow-lamination brows 656x599+656+0
+tile brow-tint brows 656x599+0+600
+tile brow-henna brows 656x599+656+600
 tile face ritual 630x623+630+0
 tile body ritual 630x623+0+623
 tile ritual ritual 630x623+630+623
