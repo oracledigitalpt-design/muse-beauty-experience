@@ -361,6 +361,7 @@ byId('bag-button').addEventListener('click', () => {
 byId('close').addEventListener('click', () => bagDialog.close());
 byId('checkout').addEventListener('click', () => {
   if (!bag.items().length) return;
+  if (!bag.items().length) return;
   const items = bag.items().map((item) => ({
     quantity: 1, unitCents: item.cents,
     name: [item.label, item.minutes + ' min', item.variants].filter(Boolean).join(' · ')
@@ -370,3 +371,6 @@ byId('checkout').addEventListener('click', () => {
   receipt.open({ items, minutes: bag.totals().minutes });
 });
 switchStudio(studioId);
+
+// Feather Motion — independent of commercial state.
+function featherToBag(source,target){if(reduced.matches||!source.animate)return;const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();if(!a.width||!b.width)return;const n=source.cloneNode(true);n.removeAttribute('id');n.setAttribute('aria-hidden','true');if(source.tagName==='CANVAS')n.getContext('2d').drawImage(source,0,0);Object.assign(n.style,{position:'fixed',left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px',objectFit:'cover',pointerEvents:'none',zIndex:'100',margin:'0'});document.body.append(n);const x=b.left+b.width/2-a.left-a.width/2,y=b.top+b.height/2-a.top-a.height/2;const anim=n.animate([{transform:'translate(0,0) scale(1)',opacity:.65},{transform:'translate('+x*.42+'px,'+(y*.42-35)+'px) scale(.43)',opacity:.4,offset:.55},{transform:'translate('+x+'px,'+y+'px) scale(.025)',opacity:0}],{duration:760,easing:'cubic-bezier(.16,1,.3,1)'});anim.finished.then(()=>n.remove(),()=>n.remove());}
