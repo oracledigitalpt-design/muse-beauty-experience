@@ -64,3 +64,6 @@ Próximo passo exato após este commit: confirmar publicação da árvore de `di
 ## REV02 — checkpoint de entrada
 
 Base pública preservada no mesmo projeto e endereço. Escopo: eliminar fotografias duplicadas, tornar a fotografia principal o builder móvel, substituir o perfil visual e sonoro pesado com extensões Feather e validar cada controlo e o percurso de compra. A gravação é uma referência privada e fica fora do repositório. Próximo passo: integrar Feather, corrigir os controlos e associar o acervo ImageGen novo apenas aos serviços repetidos.
+
+## REV02 Feather checkpoint
+Feather Motion and Sound, borderless controls, duplicate preview removed, mobile touch sizing, empty checkout guard. Existing seven studios retained. Pending photographic differentiation, mask QA, device and deployment verification.
