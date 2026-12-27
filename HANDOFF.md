@@ -1,0 +1,25 @@
+# MUSE. — Handoff
+
+## Objetivo e aceitação
+
+Experiência LIVEON Beauty independente, com sete módulos configuráveis, fotografia própria, personalização visual, Beauty Bag e confirmação demonstrativa via LIVEON Receipt. Prioridade iPhone, com composição editorial desktop.
+
+## Repositório e continuidade
+
+`oracledigitalpt-design/muse-beauty-experience`, ramo de fonte `main`, publicação pela árvore `main:dist` no ramo `gh-pages`. O historial remoto em `main` identifica o checkpoint. GUZZ `3dc9008` é referência de leitura. As restantes experiências também são referências de leitura.
+
+## Ficheiros e comandos
+
+- `dist/` site estático. `dist/studios/` extensões por segmento. `dist/liveon/` módulos herdados e adaptados.
+- `originals/` originais do ImageGen. `dist/assets/` fotografias WebP. As máscaras e o mapa de recursos serão versionados junto ao site.
+- Pré-visualização local com `python3 -m http.server 8779 --directory dist`. Sem dependências de runtime e sem variáveis de ambiente obrigatórias.
+- Antes de publicar, testar no navegador com Viewport desktop e perfis iPhone e Android. Guardar capturas.
+- Autorizar GitHub CLI separadamente em cada ambiente descartável. Sem segredos no repositório.
+
+## Estado
+
+Concluído: diretório isolado e leitura do acervo LIVEON, incluindo factory/CONTINUITY.md.
+
+Próximo passo: guardar este checkpoint no GitHub e produzir o conjunto fotográfico base. Implementar os módulos, preservar máscaras e originais, executar testes e só depois publicar. A demonstração trabalha com serviços, preços e durações ilustrativos. Não há integração comercial.
+
+Publicado: pendente.
