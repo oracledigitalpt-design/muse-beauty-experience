@@ -51,3 +51,12 @@ Publicação prevista neste checkpoint: https://oracledigitalpt-design.github.io
 Brow tem quatro fotografias macro com enquadramento constante, recurso preservado em `originals/brows.png`. A configuração Nail-only foi testada e não solicitou fotografia de abertura ou código dos módulos desativados. A análise de píxeis confirmou mudanças localizadas na composição de batom e verniz. Repetir `node qa/config-and-masks.cjs` para validar estes limites.
 
 Próximo passo exato após este commit: confirmar publicação da árvore de `dist/`, repetir `qa/verify.cjs` no endereço público, guardar capturas e validar a SHA. A versão da fonte neste checkpoint é recuperável no histórico de `main`.
+
+## Entrega verificada
+
+- Demo pública: https://oracledigitalpt-design.github.io/muse-beauty-experience/
+- Fonte usada na publicação: `ac9524e75a70f23a3a265feeb4c4b58677799bde`.
+- Commit no ramo `gh-pages`: `c6bdd5fed86784ded51dc0feb7ac656e31e7ac3a`. GitHub Pages concluiu a publicação e os 41 ficheiros públicos correspondem à árvore local.
+- QA público passou em Chromium desktop, Chromium com Pixel 7 emulado e WebKit com iPhone 13 emulado. Confirmados arraste, navegação e limites, pigmentação, acabamento e decoração, variantes fotográficas de cabelo/pestanas/sobrancelhas, persistência, remoção, total, duração e confirmação local. Os testes de configuração Nail-only e isolamento de máscaras também passaram.
+- A ativação de SoundMotion e do som do talão foi verificada no navegador depois do gesto. Falta validação auditiva e tátil num dispositivo físico. A vibração depende do suporte do navegador e do dispositivo.
+- Para retomar, começa pela configuração `dist/config.js`; as extensões vivem em `dist/studios/`. Originais e exportações estão mapeados em `ASSETS.md`. A integração com uma agenda futura pode consumir o resumo que entra no Receipt, mediante decisão comercial separada.
