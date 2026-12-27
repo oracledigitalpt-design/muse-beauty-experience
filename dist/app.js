@@ -14,7 +14,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const studiosOn = venue.active.filter((id) => studios[id]);
 const bag = createBeautyBag();
 const moduleLoaders = {
-  makeup: () => import('./studios/makeup.js?v=1').then((module) => module.default),
+  makeup: () => import('./studios/makeup.js?v=2').then((module) => module.default),
   nail: () => import('./studios/nail.js?v=1').then((module) => module.default)
 };
 const modules = new Map();
@@ -133,6 +133,7 @@ function mountShowroom() {
       if (direction) {
         transitionSound(direction);
         announce(service().name);
+        pulse(byId('service-name'));
       }
       showService();
     },
@@ -151,6 +152,7 @@ function updatePhoto() {
     return;
   }
   const loader = new Image();
+  loader.fetchPriority = 'high';
   loader.src = path;
   loader.decode().then(() => {
     if (photoName() !== name) return;
@@ -221,7 +223,10 @@ function renderControls() {
         state[field.key] = Number(slider.value);
         schedulePaint();
       });
-      slider.addEventListener('change', () => sound('touch'));
+      slider.addEventListener('change', () => {
+        sound('touch');
+        byId('add').textContent = 'Adicionar ao Beauty Bag';
+      });
       area.append(slider);
     } else {
       const buttons = document.createElement('div');
@@ -268,7 +273,7 @@ function variantLabel() {
   return (adapter.controls?.(state, service()) || []).flatMap((field) => {
     const value = state[field.key];
     if (value === 'Original' || value === '' || value === undefined) return [];
-    if (field.key === 'intensity' && !state.lip && !state.eye && !state.cheek) return [];
+    if (field.key === 'intensity' && value === 46 && !state.lip && !state.eye && !state.cheek) return [];
     const pair = field.values?.find((option) => Array.isArray(option) && option[1] === value);
     return [field.label + ' ' + (pair?.[0] || value) + (field.type === 'range' ? '%' : '')];
   }).join(' · ');

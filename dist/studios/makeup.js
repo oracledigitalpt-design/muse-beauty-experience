@@ -15,10 +15,13 @@ export default {
       { key: 'finish', label: 'Acabamento', values: ['Original', 'Mate', 'Cetim', 'Brilhante'] }
     ];
   },
-  effects(state) {
+  effects(state, service) {
     const strength = state.intensity / 100;
+    const originalTone = { natural: '#ad726a', soft: '#a35448', evening: '#6f2539', bridal: '#aa7166' }[service.id];
+    const change = Math.abs(state.intensity - 46) / 75;
+    const faded = state.intensity < 46 ? '#a97972' : originalTone;
     return [
-      { region: 'lip', color: state.lip, strength, finish: state.finish },
+      { region: 'lip', color: state.lip || (change ? faded : ''), strength: state.lip ? strength : Math.max(change, .45 * Number(state.finish !== 'Original')), finish: state.finish },
       { region: 'eye', color: state.eye, strength: strength * .64 },
       { region: 'cheek', color: state.cheek, strength: strength * .36 }
     ];

@@ -39,3 +39,9 @@ A primeira passagem da suite em desktop, perfil iPhone/WebKit e Android/Chromium
 Comandos: `./optimize.sh`, `python3 -m http.server 8779 --directory dist`, `node qa/verify.cjs http://127.0.0.1:8779/` (Playwright instalado e motores disponíveis). O Browser real pode usar os argumentos de ambiente `MUSE_CHROMIUM` e `MUSE_PROXY` quando necessários. Próximo passo exato: testar esta revisão, publicar `main:dist` e validar no endereço público.
 
 Limitações conhecidas: sem pagamentos, disponibilidade, marcações ou mensagens reais. Pedicure usa referência fotográfica dedicada. Os comprimentos das unhas não têm variantes próprias. Cabelo e pestanas usam fotografias, não transformação em tempo real. Brow, Face e Body incluem fotografias editoriais representativas dos serviços, sem alegações de resultados.
+
+## Checkpoint 5 — publicação
+
+A revisão final é a árvore `main:dist`. O carregamento usa o primeiro estúdio ativo e só procura fotografias e extensões de categorias abertas. A configuração requer pelo menos um módulo ativo. Para retomar, consulta `git log -1 main`, confirma que o commit de publicação em `gh-pages` tem a mesma árvore de `main:dist` e verifica o GitHub Pages.
+
+Publicação prevista neste checkpoint: https://oracledigitalpt-design.github.io/muse-beauty-experience/. Confirmar estado do GitHub Pages e aplicação no browser público antes de anunciar como disponível. As capturas e validação pública são externas ao build.
