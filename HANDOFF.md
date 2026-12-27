@@ -67,3 +67,6 @@ Base pública preservada no mesmo projeto e endereço. Escopo: eliminar fotograf
 
 ## REV02 Feather checkpoint
 Feather Motion and Sound, borderless controls, duplicate preview removed, mobile touch sizing, empty checkout guard. Existing seven studios retained. Pending photographic differentiation, mask QA, device and deployment verification.
+
+## REV02 Feather checkpoint
+Source: Feather Sound already present; Feather Motion, immediate bag update, no vibration, main visual only, borderless controls, 44px touch targets and empty checkout guard committed. JS syntax checked. Pending: new distinct photography, physical audio and browser QA. Publish dist tree to gh-pages; do not claim full REV02 acceptance.
