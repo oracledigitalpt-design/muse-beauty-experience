@@ -23,3 +23,7 @@ Concluído: diretório isolado e leitura do acervo LIVEON, incluindo factory/CON
 Próximo passo: guardar este checkpoint no GitHub e produzir o conjunto fotográfico base. Implementar os módulos, preservar máscaras e originais, executar testes e só depois publicar. A demonstração trabalha com serviços, preços e durações ilustrativos. Não há integração comercial.
 
 Publicado: pendente.
+
+## Checkpoint 2 — base modular
+
+Configuração, interface responsiva, módulos Makeup/Nail/editoriais, Beauty Bag e cópias isoladas de rack, SoundMotion e Receipt guardados. A base ainda não é navegável como aplicação. O próximo passo exato é ligar `dist/app.js` à configuração e integrar os WebP e máscaras. Em seguida validar e publicar.
