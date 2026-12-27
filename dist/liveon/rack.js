@@ -67,6 +67,9 @@ export function mountRack(root, layers, { initial, onSelect, onOpen, reduced }) 
     render();
   });
   sizing.observe(root);
+  const width = root.clientWidth;
+  if (width) stride = width * (width <= 700 ? .57 : .225);
+  render();
 
   root.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || event.button !== 0) return;

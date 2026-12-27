@@ -31,3 +31,11 @@ Configuração, interface responsiva, módulos Makeup/Nail/editoriais, Beauty Ba
 ## Checkpoint 3 — experiência e acervo
 
 A interface unificada, os sete estúdios, a lógica do Beauty Bag e o talão estão integrados. Os originais, exportações, máscara e técnica de composição estão em `originals/`, `dist/assets/`, `dist/studios/masks.js` e `ASSETS.md`. Próxima tarefa: abrir site em navegador, verificar a precisão visual das alterações, afinar a composição e publicar após os testes.
+
+## Checkpoint 4 — refinamento e testes
+
+A primeira passagem da suite em desktop, perfil iPhone/WebKit e Android/Chromium passou em arraste, teclado, alterações de pigmento, comparação de cabelo/pestanas, sete categorias, carrinho, duração, preço, persistência e simulação do talão. Capturas revelaram enquadramento demasiado baixo nas unhas e uma sobreposição transitória na primeira renderização iPhone. A revisão posiciona o macro mais acima, desenha o expositor no primeiro frame e mantém uma pré-visualização móvel junto aos controlos.
+
+Comandos: `./optimize.sh`, `python3 -m http.server 8779 --directory dist`, `node qa/verify.cjs http://127.0.0.1:8779/` (Playwright instalado e motores disponíveis). O Browser real pode usar os argumentos de ambiente `MUSE_CHROMIUM` e `MUSE_PROXY` quando necessários. Próximo passo exato: testar esta revisão, publicar `main:dist` e validar no endereço público.
+
+Limitações conhecidas: sem pagamentos, disponibilidade, marcações ou mensagens reais. Pedicure usa referência fotográfica dedicada. Os comprimentos das unhas não têm variantes próprias. Cabelo e pestanas usam fotografias, não transformação em tempo real. Brow, Face e Body incluem fotografias editoriais representativas dos serviços, sem alegações de resultados.

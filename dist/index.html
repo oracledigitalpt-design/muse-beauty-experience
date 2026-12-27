@@ -10,9 +10,9 @@
   <link rel="preload" as="image" href="assets/soft.webp">
   <link rel="preload" as="font" href="fonts/bodoni-moda-latin-wght-normal.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="liveon/liveon-receipt.css?v=1">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="liveon/liveon-receipt.js?v=1"></script>
-  <script type="module" src="app.js?v=1"></script>
+  <script type="module" src="app.js?v=2"></script>
   <title>MUSE. — The Art of Becoming</title>
 </head>
 <body>
@@ -48,6 +48,10 @@
         <p class="eyebrow" id="study-category">Makeup Studio</p>
         <h2 id="service-name">Soft Glam</h2>
         <p id="service-meta">28,00 € · 25 min</p>
+      </div>
+      <div id="preview" class="preview" hidden>
+        <p class="eyebrow">Pré-visualização</p>
+        <canvas id="preview-photo" role="img" aria-label="Pré-visualização do look personalizado"></canvas>
       </div>
       <div id="controls" class="controls"></div>
       <div class="study-actions">

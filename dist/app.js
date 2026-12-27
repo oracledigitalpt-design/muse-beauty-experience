@@ -1,5 +1,5 @@
 import { venue, studios, money, photoPath } from './config.js?v=1';
-import { mountRack } from './liveon/rack.js?v=1';
+import { mountRack } from './liveon/rack.js?v=2';
 import { transitionSound, sound, unlockSound } from './liveon/soundmotion.js?v=1';
 import { createBeautyBag } from './studios/bag.js?v=1';
 import { paintLook } from './studios/photo.js?v=1';
@@ -74,6 +74,7 @@ async function switchStudio(id, userAction = false) {
   if (definition) selections.set(studioId, index);
   const direction = Math.sign(studiosOn.indexOf(id) - studiosOn.indexOf(studioId));
   studioId = id;
+  toggleDetail(false);
   definition = studios[id];
   adapter = next;
   index = selections.get(id) ?? definition.initial ?? 0;
@@ -156,6 +157,7 @@ function updatePhoto() {
     look.hidden = true;
     hero.src = path;
     scene.dataset.photo = name;
+    scene.dataset.nails = String(['almond', 'square', 'oval'].includes(name));
     scene.dataset.portrait = String(loader.naturalHeight > loader.naturalWidth);
     photographTransition();
     schedulePaint();
@@ -177,6 +179,13 @@ function schedulePaint() {
     if (!hero.complete || hero.getAttribute('src') !== photoPath(name)) return;
     const effects = adapter.effects?.(state, service()) || [];
     look.hidden = !paintLook(look, hero, name, effects);
+    if (!byId('preview').hidden) {
+      const preview = byId('preview-photo');
+      const scale = 360 / Math.max(hero.naturalWidth, hero.naturalHeight);
+      preview.width = Math.round(hero.naturalWidth * scale);
+      preview.height = Math.round(hero.naturalHeight * scale);
+      preview.getContext('2d').drawImage(look.hidden ? hero : look, 0, 0, preview.width, preview.height);
+    }
   });
 }
 hero.addEventListener('load', () => { if (adapter) schedulePaint(); });
@@ -193,6 +202,7 @@ function showService() {
 function renderControls() {
   controls.replaceChildren();
   const list = adapter.controls?.(state, service()) || [];
+  byId('preview').hidden = !list.length;
   list.forEach((field) => {
     const area = document.createElement('div');
     area.className = 'control';
