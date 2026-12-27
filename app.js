@@ -1,7 +1,7 @@
-import { venue, studios, money, photoPath } from './config.js?v=1';
+import { venue, studios, money, photoPath } from './config.js?v=2';
 import { mountRack } from './liveon/rack.js?v=2';
 import { transitionSound, sound, unlockSound } from './liveon/soundmotion.js?v=1';
-import { createBeautyBag } from './studios/bag.js?v=1';
+import { createBeautyBag } from './studios/bag.js?v=2';
 import { paintLook } from './studios/photo.js?v=1';
 
 const byId = (id) => document.getElementById(id);
@@ -68,7 +68,7 @@ const tabButtons = studiosOn.map((id) => {
 });
 async function switchStudio(id, userAction = false) {
   const token = ++sceneToken;
-  if (!modules.has(id)) modules.set(id, moduleLoaders[id]?.() || import('./studios/editorial.js?v=1').then((module) => module.default(id)));
+  if (!modules.has(id)) modules.set(id, moduleLoaders[id]?.() || import('./studios/editorial.js?v=2').then((module) => module.default(id)));
   const next = await modules.get(id);
   if (token !== sceneToken) return;
   if (definition) selections.set(studioId, index);
